@@ -1,2 +1,36 @@
-<h1>Carts#show</h1>
-<p>Find me in app/views/carts/show.html.erb</p>
+<main class="catalogo">
+  <h1>Meu carrinho</h1>
+
+  <%= link_to "Continuar comprando", root_path, class: "link-carrinho" %>
+
+  <% if notice %>
+    <p class="disponivel"><%= notice %></p>
+  <% end %>
+
+  <% if alert %>
+    <p class="esgotado"><%= alert %></p>
+  <% end %>
+
+  <% if @items.empty? %>
+    <p>Seu carrinho está vazio.</p>
+  <% else %>
+    <div class="itens-carrinho">
+      <% @items.each do |item| %>
+        <article class="produto item-carrinho">
+          <div>
+            <h2><%= item[:product].name %></h2>
+            <p>Quantidade: <%= item[:quantity] %></p>
+          </div>
+
+          <strong>
+            <%= number_to_currency(item[:subtotal], unit: "R$ ", separator: ",", delimiter: ".") %>
+          </strong>
+        </article>
+      <% end %>
+    </div>
+
+    <p class="total-carrinho">
+      Total: <%= number_to_currency(@total, unit: "R$ ", separator: ",", delimiter: ".") %>
+    </p>
+  <% end %>
+</main>
