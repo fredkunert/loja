@@ -1,0 +1,23 @@
+<main class="catalogo">
+  <h1>Produtos</h1>
+
+  <div class="lista-produtos">
+    <% @products.each do |product| %>
+      <article class="produto">
+        <span class="codigo"><%= product.code %></span>
+        <h2><%= product.name %></h2>
+        <p><%= product.description %></p>
+
+        <strong class="preco">
+          <%= number_to_currency(product.price, unit: "R$ ", separator: ",", delimiter: ".") %>
+        </strong>
+
+        <% if product.stock.positive? %>
+          <p class="disponivel">Em estoque (<%= product.stock %>)</p>
+        <% else %>
+          <p class="esgotado">Esgotado</p>
+        <% end %>
+      </article>
+    <% end %>
+  </div>
+</main>

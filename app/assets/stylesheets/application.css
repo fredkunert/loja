@@ -1,0 +1,47 @@
+body {
+    margin: 0;
+    background: #f5f6f8;
+    color: #20242a;
+    font-family: Arial, sans-serif;
+}
+
+.catalogo {
+    max-width: 960px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.lista-produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 20px;
+}
+
+.produto {
+    padding: 24px;
+    background: white;
+    border: 1px solid #dde1e6;
+    border-radius: 12px;
+}
+
+.codigo {
+    color: #626b76;
+    font-size: 14px;
+}
+
+.produto h2 {
+    margin: 12px 0;
+    font-size: 22px;
+}
+
+.preco {
+    font-size: 24px;
+}
+
+.disponivel {
+    color: #176b42;
+}
+
+.esgotado {
+    color: #b42318;
+}
