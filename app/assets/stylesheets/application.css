@@ -45,3 +45,43 @@ body {
 .esgotado {
     color: #b42318;
 }
+.link-carrinho {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #175c43;
+    font-weight: bold;
+}
+
+.botao-carrinho {
+    width: 100%;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: #176b42;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.botao-carrinho:hover {
+    background: #105333;
+}
+
+.itens-carrinho {
+    display: grid;
+    gap: 12px;
+}
+
+.item-carrinho {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.total-carrinho {
+    text-align: right;
+    font-size: 22px;
+    font-weight: bold;
+}
