@@ -32,5 +32,14 @@
     <p class="total-carrinho">
       Total: <%= number_to_currency(@total, unit: "R$ ", separator: ",", delimiter: ".") %>
     </p>
+    <p class="total-carrinho">
+      Total: <%= number_to_currency(@total, unit: "R$ ", separator: ",", delimiter: ".") %>
+    </p>
+
+    <%= button_to "Finalizar compra",
+                  checkout_path,
+                  method: :post,
+                  class: "botao-carrinho" %>
+
   <% end %>
 </main>

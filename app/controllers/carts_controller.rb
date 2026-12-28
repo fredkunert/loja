@@ -1,4 +1,5 @@
 class CartsController < ApplicationController
+  before_action :require_customer, only: :checkout
   def show
     quantities = session[:cart] || {}
     products = Product.where(id: quantities.keys).order(:id)
@@ -32,4 +33,48 @@ class CartsController < ApplicationController
 
     redirect_to cart_path, notice: "#{product.name} foi adicionado ao carrinho."
   end
+  class CheckoutError < StandardError; end
+
+  def checkout
+    cart = session[:cart] || {}
+
+    if cart.empty?
+      redirect_to cart_path, alert: "Seu carrinho está vazio.", status: :see_other
+      return
+    end
+
+    Product.transaction do
+      products = Product.where(id: cart.keys).order(:id).lock.to_a
+
+      if products.size != cart.size
+        raise CheckoutError, "Um produto do carrinho não está mais disponível."
+      end
+
+      products.each do |product|
+        quantity = cart.fetch(product.id.to_s)
+
+        if quantity > product.stock
+          raise CheckoutError, "Estoque insuficiente para #{product.name}. Disponível: #{product.stock}."
+        end
+
+        product.update!(stock: product.stock - quantity)
+      end
+    end
+
+    session.delete(:cart)
+    redirect_to cart_path, notice: "Compra finalizada com sucesso!", status: :see_other
+  rescue CheckoutError => error
+    redirect_to cart_path, alert: error.message, status: :see_other
+  end
+
+  private
+
+  def require_customer
+    return if current_customer
+
+    redirect_to login_path,
+                alert: "Entre ou crie uma conta para finalizar a compra.",
+                status: :see_other
+  end
+
 end
