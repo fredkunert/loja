@@ -4,6 +4,11 @@ class CartsController < ApplicationController
     quantities = session[:cart] || {}
     products = Product.where(id: quantities.keys).order(:id)
 
+    if products.load.size != quantities.size
+      session[:cart] = quantities.slice(*products.map { |product| product.id.to_s })
+      flash.now[:alert] = "Produtos indisponíveis foram removidos do carrinho."
+    end
+
     @items = products.map do |product|
       quantity = quantities.fetch(product.id.to_s)
 
@@ -65,6 +70,8 @@ class CartsController < ApplicationController
         raise CheckoutError, "Um produto do carrinho não está mais disponível."
       end
 
+      order = current_customer.orders.create!
+
       products.each do |product|
         quantity = cart.fetch(product.id.to_s)
 
@@ -72,6 +79,9 @@ class CartsController < ApplicationController
           raise CheckoutError, "Estoque insuficiente para #{product.name}. Disponível: #{product.stock}."
         end
 
+        order.order_items.create!(product: product, product_code: product.code,
+                                  product_name: product.name, unit_price: product.price,
+                                  quantity: quantity)
         product.update!(stock: product.stock - quantity)
       end
     end

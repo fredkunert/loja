@@ -1,4 +1,5 @@
 class Customer < ApplicationRecord
+  has_many :orders
   has_secure_password
 
   normalizes :email, with: ->(email) { email.strip.downcase }
