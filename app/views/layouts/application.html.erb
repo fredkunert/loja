@@ -24,6 +24,15 @@
   </head>
 
   <body>
+  <nav class="menu-conta">
+    <% if current_customer %>
+      <span>Olá, <%= current_customer.name %></span>
+      <%= button_to "Sair", logout_path, method: :delete %>
+    <% else %>
+      <%= link_to "Entrar", login_path %>
+      <%= link_to "Cadastrar", signup_path %>
+    <% end %>
+  </nav>
     <%= yield %>
   </body>
 </html>

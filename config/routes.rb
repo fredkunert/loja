@@ -4,5 +4,12 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
   get "/carrinho", to: "carts#show", as: :cart
   post "/carrinho/itens", to: "carts#add", as: :cart_items
+  post "/carrinho/finalizar", to: "carts#checkout", as: :checkout
+  get  "/cadastro", to: "customers#new",    as: :signup
+  post "/cadastro", to: "customers#create"
+
+  get    "/login",  to: "sessions#new",     as: :login
+  post   "/login",  to: "sessions#create"
+  delete "/logout", to: "sessions#destroy", as: :logout
 
 end
