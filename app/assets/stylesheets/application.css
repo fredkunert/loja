@@ -123,3 +123,25 @@ body {
   color: #704600;
   line-height: 1.5;
 }
+
+.quantidade {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.quantidade button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #176b42;
+  border-radius: 8px;
+  background: white;
+  color: #176b42;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.quantidade button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

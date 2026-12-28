@@ -33,6 +33,21 @@ class CartsController < ApplicationController
 
     redirect_to cart_path, notice: "#{product.name} foi adicionado ao carrinho."
   end
+
+  def decrease
+    cart = session[:cart] || {}
+    key = params[:product_id]
+
+    if cart.fetch(key, 0) > 1
+      cart[key] -= 1
+    else
+      cart.delete(key)
+    end
+
+    session[:cart] = cart
+    redirect_to cart_path, status: :see_other
+  end
+
   class CheckoutError < StandardError; end
 
   def checkout

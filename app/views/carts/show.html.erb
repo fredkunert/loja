@@ -19,7 +19,18 @@
         <article class="produto item-carrinho">
           <div>
             <h2><%= item[:product].name %></h2>
-            <p>Quantidade: <%= item[:quantity] %></p>
+            <% product = item[:product] %>
+            <div class="quantidade">
+              <%= button_to "−", decrease_cart_item_path(product.id), method: :delete,
+                            aria: { label: "Diminuir quantidade de #{product.name}" } %>
+              <span>Quantidade: <%= item[:quantity] %></span>
+              <%= button_to "+", cart_items_path, params: { product_id: product.id },
+                            disabled: item[:quantity] >= product.stock,
+                            aria: { label: "Aumentar quantidade de #{product.name}" } %>
+            </div>
+            <% if item[:quantity] >= product.stock %>
+              <p>Estoque disponível: <%= product.stock %></p>
+            <% end %>
           </div>
 
           <strong>
@@ -29,9 +40,6 @@
       <% end %>
     </div>
 
-    <p class="total-carrinho">
-      Total: <%= number_to_currency(@total, unit: "R$ ", separator: ",", delimiter: ".") %>
-    </p>
     <p class="total-carrinho">
       Total: <%= number_to_currency(@total, unit: "R$ ", separator: ",", delimiter: ".") %>
     </p>
