@@ -17,6 +17,7 @@
     <div class="itens-carrinho">
       <% @items.each do |item| %>
         <article class="produto item-carrinho">
+          <%= render "products/image", product: item[:product] %>
           <div>
             <h2><%= item[:product].name %></h2>
             <% product = item[:product] %>

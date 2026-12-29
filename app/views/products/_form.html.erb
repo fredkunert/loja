@@ -1,0 +1,41 @@
+<main class="catalogo">
+  <section class="produto conta cadastro-produto">
+    <h1><%= title %></h1>
+
+    <% if @product.errors.any? %>
+      <ul role="alert" class="esgotado">
+        <% @product.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <%= form_with model: @product do |form| %>
+      <%= form.label :image, @product.image.attached? ? "Substituir foto" : "Foto do produto (opcional)" %>
+      <% if @product.image.attached? && @product.attachment_changes.empty? %>
+        <%= render "products/image", product: @product %>
+      <% end %>
+      <%= form.file_field :image, accept: "image/jpeg,image/png,image/webp", aria: { describedby: "formatos" } %>
+      <small id="formatos">JPG, PNG ou WebP de até 5 MB</small>
+
+      <%= form.label :name, "Nome do produto" %>
+      <%= form.text_field :name, required: true %>
+
+      <%= form.label :code, "Código" %>
+      <%= form.text_field :code, required: true, placeholder: "Ex. CAM-002" %>
+
+      <%= form.label :description, "Descrição (opcional)" %>
+      <%= form.text_area :description, rows: 3 %>
+
+      <%= form.label :price, "Preço (R$)" %>
+      <%= form.number_field :price, required: true, min: 0.01, max: 99999999.99, step: 0.01 %>
+
+      <%= form.label :stock, "Quantidade em estoque" %>
+      <%= form.number_field :stock, required: true, min: 0, step: 1 %>
+
+      <%= form.submit submit_label, class: "botao-carrinho" %>
+    <% end %>
+
+    <p><%= link_to "Voltar à vitrine", root_path %></p>
+  </section>
+</main>

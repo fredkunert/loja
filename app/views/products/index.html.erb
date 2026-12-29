@@ -1,20 +1,36 @@
 <main class="catalogo">
-  <h1>Produtos</h1>
-  <%= link_to "Ver carrinho", cart_path, class: "link-carrinho" %>
-
+  <div class="titulo-vitrine">
+    <h1>Produtos</h1>
+    <% if current_customer&.admin? %>
+      <%= button_to "Cadastrar produto", new_product_path, method: :get, class: "botao-carrinho" %>
+    <% end %>
+  </div>
+  <% if notice %>
+    <p class="disponivel"><%= notice %></p>
+  <% end %>
+  <% if alert %>
+    <p role="alert" class="esgotado"><%= alert %></p>
+  <% end %>
   <div class="lista-produtos">
     <% @products.each do |product| %>
       <article class="produto">
+        <%= render "products/image", product: product %>
         <span class="codigo"><%= product.code %></span>
         <h2><%= product.name %></h2>
-        <p><%= product.description %></p>
+        <p class="descricao"><%= product.description %></p>
 
-        <strong class="preco">
+        <div class="preco-estoque">
+          <strong class="preco">
           <%= number_to_currency(product.price, unit: "R$ ", separator: ",", delimiter: ".") %>
-        </strong>
+          </strong>
+          <% if product.stock.positive? %>
+            <span class="disponivel"><%= product.stock %> em estoque</span>
+          <% else %>
+            <span class="esgotado">Esgotado</span>
+          <% end %>
+        </div>
 
         <% if product.stock.positive? %>
-          <p class="disponivel">Em estoque (<%= product.stock %>)</p>
 
           <%= button_to "Adicionar ao carrinho",
                         cart_items_path,
@@ -22,7 +38,13 @@
                         params: { product_id: product.id },
                         class: "botao-carrinho" %>
         <% else %>
-          <p class="esgotado">Esgotado</p>
+          <button class="botao-carrinho" disabled>Indisponível</button>
+        <% end %>
+        <% if current_customer&.admin? %>
+          <div class="acoes-produto">
+            <%= link_to "Editar", edit_product_path(product), class: "botao-carrinho" %>
+            <%= link_to "Excluir", confirm_destroy_product_path(product), class: "botao-carrinho excluir-produto" %>
+          </div>
         <% end %>
       </article>
     <% end %>

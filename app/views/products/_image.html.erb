@@ -1,0 +1,7 @@
+<div class="foto-produto">
+  <% if product.image.attached? %>
+    <%= image_tag product.image, alt: product.name, loading: "lazy" %>
+  <% else %>
+    <span>Sem foto</span>
+  <% end %>
+</div>

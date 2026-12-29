@@ -1,0 +1,9 @@
+<main class="catalogo">
+  <section class="produto conta">
+    <h1>Excluir produto?</h1>
+    <p><strong><%= @product.name %></strong> · <%= @product.code %></p>
+    <p>O produto sairá da vitrine e dos carrinhos. O histórico de compras e estoque será preservado.</p>
+    <%= button_to "Confirmar exclusão", product_path(@product), method: :delete, class: "botao-carrinho excluir-produto" %>
+    <p><%= link_to "Cancelar", root_path %></p>
+  </section>
+</main>

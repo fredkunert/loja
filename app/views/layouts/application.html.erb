@@ -1,38 +1,39 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
   <head>
-    <title><%= content_for(:title) || "Loja" %></title>
+    <title><%= content_for(:title) || "Info Mais Sistemas" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Loja">
+    <meta name="application-name" content="Info Mais Sistemas">
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
     <%= yield :head %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
-
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
-  <nav class="menu-conta">
-    <% if current_customer %>
-      <span>Olá, <%= current_customer.name %></span>
-      <%= button_to "Sair", logout_path, method: :delete %>
-    <% else %>
-      <%= link_to "Entrar", login_path %>
-      <%= link_to "Cadastrar", signup_path %>
-    <% end %>
-  </nav>
+    <header class="cabecalho">
+      <nav class="menu-conta" aria-label="Menu principal">
+        <%= link_to root_path, class: "marca" do %>
+          <%= image_tag "info-mais.png", alt: "Info Mais Sistemas" %>
+        <% end %>
+        <%= link_to "Produtos", root_path %>
+        <% if current_customer %>
+          <span class="saudacao">Olá, <%= current_customer.name %></span>
+          <%= button_to "Sair", logout_path, method: :delete, class: "sair" %>
+        <% else %>
+          <%= link_to "Entrar", login_path %>
+          <%= link_to "Cadastrar", signup_path %>
+        <% end %>
+        <%= link_to cart_path, class: "carrinho-link" do %>
+          Carrinho <span><%= (session[:cart] || {}).values.sum %></span>
+        <% end %>
+      </nav>
+    </header>
     <%= yield %>
   </body>
 </html>

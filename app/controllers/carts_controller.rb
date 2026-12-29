@@ -2,7 +2,7 @@ class CartsController < ApplicationController
   before_action :require_customer, only: :checkout
   def show
     quantities = session[:cart] || {}
-    products = Product.where(id: quantities.keys).order(:id)
+    products = Product.active.with_attached_image.where(id: quantities.keys).order(:id)
 
     if products.load.size != quantities.size
       session[:cart] = quantities.slice(*products.map { |product| product.id.to_s })
@@ -23,7 +23,11 @@ class CartsController < ApplicationController
   end
 
   def add
-    product = Product.find(params[:product_id])
+    product = Product.active.find_by(id: params[:product_id])
+    unless product
+      redirect_to root_path, alert: "Produto indisponível.", status: :see_other
+      return
+    end
     cart = session[:cart] || {}
     key = product.id.to_s
     quantity = cart.fetch(key, 0)
@@ -64,7 +68,7 @@ class CartsController < ApplicationController
     end
 
     Product.transaction do
-      products = Product.where(id: cart.keys).order(:id).lock.to_a
+      products = Product.active.where(id: cart.keys).order(:id).lock.to_a
 
       if products.size != cart.size
         raise CheckoutError, "Um produto do carrinho não está mais disponível."
